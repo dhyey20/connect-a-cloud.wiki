@@ -1,0 +1,33 @@
+#!/bin/sh                                                                       
+
+SC_FILE="./service-creds.json" # service credentials from Bluemix               
+
+getValue () {
+    python -c "import sys, json; print json.load(sys.stdin)${1}" < ${SC_FILE}
+}
+
+getURL () {
+    # need to remove protocol part from URL                                     
+    getValue $1 | sed 's|^.*://||g'
+}
+
+export ORDERER_URL="$( getURL   "['orderers'][0]['api_url']" )"
+export CA_URL="$(      getURL   "['cas'][2]['api_url']" )"
+export MSPID="$(       getValue "['cas'][2]['msp_id']" )"
+# the following assumes that user 'admin' is always the first user in the 'users_clients' list                                                                 
+export PASSWORD="$(    getValue "['cas'][2]['users_clients'][0]['enrollSecret']" )"     
+
+export COMPANY=<My Company>
+export USER1=<My User1>
+export USER2=<My User2>
+export USER3=<My User3>
+
+cd peer-image/
+./build.sh
+cd ../marbles-image/
+./build.sh
+cd ../start-up
+# Start the peer container                                                      
+PEER_MSPID=${MSPID} CA_URL=${CA_URL} CA_USER=admin CA_PASSWORD=${PASSWORD} ORDERER_URL=${ORDERER_URL} CHANNEL_NAME=mychannel ./start-peer.sh
+# Start the marbles container                                                   
+PEER_MSPID=${MSPID} ORDERER_MSPID=OrdererMSP CA_URL=${CA_URL} CA_USER=admin CA_PASSWORD=${PASSWORD} ORDERER_URL=${ORDERER_URL} CHANNEL_NAME=mychannel CHAINCODE_ID=marbles CHAINCODE_VERSION=v1 COMPANY=${COMPANY} USER1=${USER1} USER2=${USER2} USER3=${USER3} ./start-marbles.sh
