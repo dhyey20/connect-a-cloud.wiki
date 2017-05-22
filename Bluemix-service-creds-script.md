@@ -18,12 +18,12 @@ export MSPID="$(       getValue "['cas'][2]['msp_id']" )"
 # the following assumes that user 'admin' is always the first user in the 'users_clients' list                                                                 
 export PASSWORD="$(    getValue "['cas'][2]['users_clients'][0]['enrollSecret']" )"     
 
-export CHANNEL=chan1
+export CHANNEL=<channel name>
 
-export COMPANY=Softlayer
-export USER1=Alice
-export USER2=Bob
-export USER3=Mary
+export COMPANY=<your company>
+export USER1=<user 1>
+export USER2=<user 2>
+export USER3=<user 3>
 
 #cd peer-image/
 #./build.sh
