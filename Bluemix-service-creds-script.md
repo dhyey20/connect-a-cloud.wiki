@@ -17,17 +17,24 @@ export MSPID="$(       getValue "['cas'][2]['msp_id']" )"
 # the following assumes that user 'admin' is always the first user in the 'users_clients' list                                                                 
 export PASSWORD="$(    getValue "['cas'][2]['users_clients'][0]['enrollSecret']" )"     
 
-export COMPANY=<My Company>
-export USER1=<My User1>
-export USER2=<My User2>
-export USER3=<My User3>
+export CHANNEL=chan1
 
-cd peer-image/
-./build.sh
-cd ../marbles-image/
-./build.sh
-cd ../start-up
+export COMPANY=Softlayer
+export USER1=Alice
+export USER2=Bob
+export USER3=Mary
+
+#cd peer-image/
+#./build.sh
+#cd ../marbles-image/
+#./build.sh
+#cd ../start-up
 # Start the peer container                                                      
-PEER_MSPID=${MSPID} CA_URL=${CA_URL} CA_USER=admin CA_PASSWORD=${PASSWORD} ORDERER_URL=${ORDERER_URL} CHANNEL_NAME=mychannel ./start-peer.sh
+
+echo "PEER_MSPID=${MSPID} CA_URL=${CA_URL} CA_USER=admin CA_PASSWORD=${PASSWORD} ORDERER_URL=${ORDERER_URL} CHANNEL_NAME=mychannel ./start-peer.sh"
 # Start the marbles container                                                   
-PEER_MSPID=${MSPID} ORDERER_MSPID=OrdererMSP CA_URL=${CA_URL} CA_USER=admin CA_PASSWORD=${PASSWORD} ORDERER_URL=${ORDERER_URL} CHANNEL_NAME=mychannel CHAINCODE_ID=marbles CHAINCODE_VERSION=v1 COMPANY=${COMPANY} USER1=${USER1} USER2=${USER2} USER3=${USER3} ./start-marbles.sh
+echo "PEER_MSPID=${MSPID} ORDERER_MSPID=OrdererMSP CA_URL=${CA_URL} CA_USER=admin CA_PASSWORD=${PASSWORD} ORDERER_URL=${ORDERER_URL} CHANNEL_NAME=mychannel CHAINCODE_ID=marbles CHAINCODE_VERSION=v1 COMPANY=${COMPANY} USER1=${USER1} USER2=${USER2} USER3=${USER3} ./start-marbles.sh"
+
+PEER_MSPID=${MSPID} CA_URL=${CA_URL} CA_USER=admin CA_PASSWORD=${PASSWORD} ORDERER_URL=${ORDERER_URL} CHANNEL_NAME=${CHANNEL} ./start-peer.sh
+# Start the marbles container                                                   
+PEER_MSPID=${MSPID} ORDERER_MSPID=OrdererMSP CA_URL=${CA_URL} CA_USER=admin CA_PASSWORD=${PASSWORD} ORDERER_URL=${ORDERER_URL} CHANNEL_NAME=${CHANNEL} CHAINCODE_ID=marbles CHAINCODE_VERSION=v1 COMPANY=${COMPANY} USER1=${USER1} USER2=${USER2} USER3=${USER3} ./start-marbles.sh
