@@ -1,3 +1,4 @@
+```
 #!/bin/sh                                                                       
 
 SC_FILE="./service-creds.json" # service credentials from Bluemix               
@@ -38,3 +39,4 @@ echo "PEER_MSPID=${MSPID} ORDERER_MSPID=OrdererMSP CA_URL=${CA_URL} CA_USER=admi
 PEER_MSPID=${MSPID} CA_URL=${CA_URL} CA_USER=admin CA_PASSWORD=${PASSWORD} ORDERER_URL=${ORDERER_URL} CHANNEL_NAME=${CHANNEL} ./start-peer.sh
 # Start the marbles container                                                   
 PEER_MSPID=${MSPID} ORDERER_MSPID=OrdererMSP CA_URL=${CA_URL} CA_USER=admin CA_PASSWORD=${PASSWORD} ORDERER_URL=${ORDERER_URL} CHANNEL_NAME=${CHANNEL} CHAINCODE_ID=marbles CHAINCODE_VERSION=v1 COMPANY=${COMPANY} USER1=${USER1} USER2=${USER2} USER3=${USER3} ./start-marbles.sh
+```
