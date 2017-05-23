@@ -13,10 +13,10 @@ getURL () {
 }
 
 export ORDERER_URL="$( getURL   "['orderers'][0]['api_url']" )"
-export CA_URL="$(      getURL   "['cas'][2]['api_url']" )"
-export MSPID="$(       getValue "['cas'][2]['msp_id']" )"
+export CA_URL="$(      getURL   "['cas'][0]['api_url']" )"
+export MSPID="$(       getValue "['cas'][0]['msp_id']" )"
 # the following assumes that user 'admin' is always the first user in the 'users_clients' list                                                                 
-export PASSWORD="$(    getValue "['cas'][2]['users_clients'][0]['enrollSecret']" )"     
+export PASSWORD="$(    getValue "['cas'][0]['users_clients'][0]['enrollSecret']" )"     
 
 export CHANNEL=<channel name>
 
